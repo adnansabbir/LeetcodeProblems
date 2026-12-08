@@ -1,34 +1,33 @@
-import random 
-
 class RandomizedSet:
 
     def __init__(self):
-        self.random_dict = {}
-        self.random_list = []
+        self.hashmap = {}
+        self.nums =[]
         
 
     def insert(self, val: int) -> bool:
-        if self.random_dict.get(val) == None:
-            self.random_dict[val] = len(self.random_list)
-            self.random_list.append(val)
-            return True
-
-        return False
-
-    def remove(self, val: int) -> bool:
-        if self.random_dict.get(val) == None:
+        if val in self.hashmap:
             return False
-        idx, last_idx = self.random_dict[val], len(self.random_list) - 1
-        self.random_list[idx], self.random_list[last_idx] = self.random_list[last_idx], self.random_list[idx]
-        self.random_list.pop()
-        self.random_dict[val] = None
-        if idx != last_idx:
-            self.random_dict[self.random_list[idx]] = idx
+        index = len(self.nums)
+        self.hashmap[val] = index
+        self.nums.append(val)
         return True
 
+    def remove(self, val: int) -> bool:
+        if val not in self.hashmap:
+            return False
+        index = self.hashmap[val]
+        lastvalue = self.nums[-1]
+        
+        self.nums[index] = lastvalue
+        self.nums.pop()
+        self.hashmap[lastvalue] = index
+        del self.hashmap[val]
+        return True        
+
     def getRandom(self) -> int:
-        idx = random.randint(0, len(self.random_list) - 1)
-        return self.random_list[idx]
+        return random.choice(self.nums)
+        
 
 
 # Your RandomizedSet object will be instantiated and called as such:
