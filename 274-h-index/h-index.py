@@ -3,7 +3,7 @@ class Solution:
         def isHIndexValid(h):
             return sum(1 for c in citations if c >= h) >= h
 
-        ma, mi = min(max(citations), len(citations)), min(min(citations), len(citations))
+        ma, mi = 1000, 0
         res = 0
         while ma >= mi:
             mid = (ma + mi) // 2
