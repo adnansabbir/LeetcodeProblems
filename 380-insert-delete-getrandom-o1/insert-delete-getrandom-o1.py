@@ -1,29 +1,44 @@
-import random
+import random 
 
 class RandomizedSet:
 
     def __init__(self):
-        self.uniqueData = {}
-        self.data = []
+        self.random_dict = {}
+        self.random_list = []
+        
 
     def insert(self, val: int) -> bool:
-        if val in self.uniqueData:
-            return False
+        if self.random_dict.get(val) == None:
+            self.random_dict[val] = len(self.random_list)
+            self.random_list.append(val)
+            # print("insert", self.random_list, self.random_dict)
+            return True
 
-        self.data.append(val)
-        self.uniqueData[val] = len(self.data) - 1
-        return True
-        
+        # print("insert", "skipped")
+        return False
+
     def remove(self, val: int) -> bool:
-        if val not in self.uniqueData:
+        if self.random_dict.get(val) == None:
+            # print("remove", "skipped")
             return False
-        
-        self.data[self.uniqueData[val]] = self.data[-1]
-        self.uniqueData[self.data[self.uniqueData[val]]] = self.uniqueData[val]
-        self.data.pop()
-        del self.uniqueData[val]
+        idx, last_idx = self.random_dict[val], len(self.random_list) - 1
+        # print(self.random_list, idx, last_idx)
+        self.random_list[idx], self.random_list[last_idx] = self.random_list[last_idx], self.random_list[idx]
+        self.random_list.pop()
+        self.random_dict[val] = None
+        if idx != last_idx:
+            self.random_dict[self.random_list[idx]] = idx
+        # print("remove", self.random_list)
         return True
-        
+
     def getRandom(self) -> int:
-        randIndex = random.randint(0, len(self.data) - 1)
-        return self.data[randIndex]
+        idx = random.randint(0, len(self.random_list) - 1)
+        # print("get", self.random_list, idx)
+        return self.random_list[idx]
+
+
+# Your RandomizedSet object will be instantiated and called as such:
+# obj = RandomizedSet()
+# param_1 = obj.insert(val)
+# param_2 = obj.remove(val)
+# param_3 = obj.getRandom()
