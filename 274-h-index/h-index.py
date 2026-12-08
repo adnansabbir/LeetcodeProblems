@@ -13,6 +13,5 @@ class Solution:
                 mi = mid + 1
             else:
                 ma = mid - 1
-        # print(isHIndexValid(4))
         return res
         
