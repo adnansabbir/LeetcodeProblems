@@ -12,18 +12,3 @@ class Solution:
                 break
         
         return res
-        def isHIndexValid(h):
-            return sum(1 for c in citations if c >= h) >= h
-
-        ma, mi = 1000, 0
-        res = 0
-        while ma >= mi:
-            mid = (ma + mi) // 2
-
-            if isHIndexValid(mid):
-                res = mid
-                mi = mid + 1
-            else:
-                ma = mid - 1
-        return res
-        
