@@ -5,7 +5,7 @@ class Solution:
         for p,c in operations:
             nums[num_idx_map[p]] = c
             num_idx_map[c] = num_idx_map[p]
-            del num_idx_map[p]
+            # del num_idx_map[p]
         
         return nums
             
